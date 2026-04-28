@@ -1,0 +1,207 @@
+.about {
+  position: relative;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+  top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.visible .grid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.accent {
+  color: var(--cyan);
+}
+
+.bio {
+  font-size: 15px;
+  color: #bcd3e6; 
+  line-height: 1.9;
+  margin-top: 24px;
+  margin-bottom: 40px;
+  border-left: 2px solid var(--cyan);
+  padding-left: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.fact:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.04);
+  transform: translateY(-2px);
+}
+
+.factNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.factLabel {
+  font-size: 11px;
+  color: #8fa6bb; 
+  letter-spacing: 0.05em;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cardIcon {
+  color: var(--cyan);
+  font-size: 16px;
+}
+
+.cardTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9fb3c8; 
+}
+.eduItem {
+  padding: 12px 0;
+}
+
+.eduItem + .eduItem {
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.eduDegree {
+  font-size: 14px;
+  color: var(--text-1);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.eduInst {
+  font-size: 13px;
+  color: #a8c1d6;
+  margin-bottom: 6px;
+}
+
+.eduMeta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.certItem {
+  font-size: 13px;
+  color: var(--text-2);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.certDot {
+  color: var(--cyan);
+  font-size: 10px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.linksRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  flex: 1;
+  justify-content: center;
+}
+
+.socialLink:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+}

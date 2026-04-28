@@ -1,0 +1,125 @@
+.skills {
+  background: var(--bg-2);
+  position: relative;
+}
+
+.skills::before,
+.skills::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+}
+.skills::before { top: 0; }
+.skills::after { bottom: 0; }
+
+.header {
+  margin-bottom: 56px;
+}
+
+.accent {
+  color: var(--cyan);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(135deg, var(--bg-card), var(--surface));
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.visible .card {
+  animation: cardIn 0.5s ease forwards;
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  opacity: 0.4;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  background: var(--surface);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 212, 255, 0.1);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.icon {
+  font-size: 20px;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.4));
+}
+
+.category {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #d6eaff;
+  padding: 4px 10px;
+  background: rgba(0, 212, 255, 0.05); 
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.card:hover .tag {
+  color: #ffffff;
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}

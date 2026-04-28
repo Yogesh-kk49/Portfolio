@@ -1,0 +1,122 @@
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255,255,255,0.06); /* softer */
+  background: linear-gradient(
+    to top,
+    rgba(0, 212, 255, 0.02),
+    transparent
+  ); 
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: #eaf6ff;
+  letter-spacing: 0.03em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  font-size: 13px;
+  opacity: 0.9; 
+}
+
+.copy {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #7f9bb3; 
+}
+
+.right {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.link:hover {
+  color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .inner { flex-direction: column; gap: 16px; text-align: center; }
+  .right { gap: 16px; }
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: var(--cyan);
+  transition: width 0.2s ease;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.logoBox {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  padding: 5px 11px;
+  border-radius: 8px;
+  line-height: 1;
+  display: inline-block;
+  position: relative;
+  transition: var(--transition);
+}
+
+.logoBox:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+.logoDot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  animation: logoPulse 2.5s ease infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+

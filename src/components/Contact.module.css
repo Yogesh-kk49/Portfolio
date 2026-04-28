@@ -1,0 +1,344 @@
+.contact {
+  background: var(--bg-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+  top: 0;
+}
+
+.glowOrb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: var(--cyan);
+  border-radius: 50%;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(160px);
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.inner {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.visible .inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header {
+  max-width: 580px;
+  margin-bottom: 56px;
+}
+
+.accent {
+  color: var(--cyan);
+}
+
+.sub {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* ─── Base card ───────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+  background: var(--surface);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.card:hover .cardIcon {
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cardValue {
+  font-size: 14px;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.cardActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--bg);
+  border: 1px solid var(--cyan);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cyan);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.actionBtn:hover {
+  background: #33ddff;
+  border-color: #33ddff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+.copyBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cyan-dim);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.copyBtn:hover {
+  color: var(--bg);
+  background: var(--cyan);
+}
+
+.externalArrow {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 15px;
+  color: var(--text-4);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .externalArrow {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+}
+
+.statusPill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--green);
+  padding: 4px 12px;
+  background: rgba(52, 211, 153, 0.07);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── Fiverr card — full width ────────────────────── */
+.fiverrCard {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(17, 26, 46, 0.95), rgba(26, 38, 64, 0.9));
+  border: 1px solid rgba(29, 191, 115, 0.3);
+  padding: 24px 28px;
+}
+
+.fiverrCard:hover {
+  border-color: #14b8a6;
+  box-shadow: 0 8px 32px rgba(20, 184, 166, 0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(17, 26, 46, 1),
+    rgba(20, 184, 166, 0.08)
+  );
+}
+
+.fiverrIcon {
+  color: #1dbf73;
+  border-color: rgba(29, 191, 115, 0.3);
+  background: rgba(29, 191, 115, 0.07);
+}
+
+.fiverrCard:hover .fiverrIcon {
+  border-color: #1dbf73;
+  background: rgba(29, 191, 115, 0.12);
+}
+
+.fiverrSub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+
+.fiverrBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #1dbf73;
+  padding: 8px 18px;
+  border: 1px solid rgba(29, 191, 115, 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(29, 191, 115, 0.07);
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.fiverrBadge {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.fiverrBadge:hover {
+  background: rgba(16, 163, 94, 0.2);
+  border-color: #10a35e;
+  color: #10a35e;
+  box-shadow: 0 6px 20px rgba(16, 163, 94, 0.25);
+  transform: translateY(-1px);
+}
+
+.fiverrDot {
+  width: 7px;
+  height: 7px;
+  background: #1dbf73;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: fiverrPulse 2s ease infinite;
+}
+
+@keyframes fiverrPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 191, 115, 0.5); }
+  60%       { box-shadow: 0 0 0 6px rgba(29, 191, 115, 0); }
+}
+
+/* ─── Big CTAs ────────────────────────────────────── */
+.bigCta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bigBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--bg);
+  background: var(--cyan);
+  padding: 15px 34px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.bigBtn:hover {
+  background: #33ddff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(34, 211, 238, 0.3);
+}
+
+.fiverrBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: #10a35e;
+  border: 1px solid rgba(16, 163, 94, 0.4);
+  background: rgba(16, 163, 94, 0.08);
+  padding: 15px 34px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.fiverrBtn:hover {
+  background: rgba(16, 163, 94, 0.2);
+  border-color: #10a35e;
+  color: #10a35e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(16, 163, 94, 0.25);
+}
+
+/* ─── Responsive ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .fiverrCard { grid-column: 1; }
+  .card { flex-wrap: wrap; }
+  .cardActions { width: 100%; }
+  .actionBtn, .copyBtn { flex: 1; text-align: center; }
+  .fiverrBadge { width: 100%; justify-content: center; }
+  .bigCta { flex-direction: column; }
+  .bigBtn, .fiverrBtn { width: 100%; justify-content: center; }
+}
