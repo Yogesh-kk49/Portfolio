@@ -6,7 +6,7 @@ This is my personal portfolio website built to showcase my projects, skills, and
 
 ## 🌐 Live Demo
 
-👉 https://your-portfolio.vercel.app
+👉 https:yogesh-portfolio-gamma.vercel.app
 
 ---
 
