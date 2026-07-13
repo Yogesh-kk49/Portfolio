@@ -71,6 +71,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  box-shadow: 0 1px 3px var(--shadow-color);
   transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
   cursor: pointer;
   position: relative;
@@ -80,7 +81,7 @@
 .card:hover {
   border-color: var(--cyan);
   background: var(--surface);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 30px var(--shadow-color);
 }
 
 .cardIcon {
@@ -200,7 +201,7 @@
 /* ─── Fiverr card — full width ────────────────────── */
 .fiverrCard {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, rgba(17, 26, 46, 0.95), rgba(26, 38, 64, 0.9));
+  background: linear-gradient(135deg, var(--bg-card), var(--surface));
   border: 1px solid rgba(29, 191, 115, 0.3);
   padding: 24px 28px;
 }
@@ -210,7 +211,7 @@
   box-shadow: 0 8px 32px rgba(20, 184, 166, 0.18);
   background: linear-gradient(
     135deg,
-    rgba(17, 26, 46, 1),
+    var(--surface),
     rgba(20, 184, 166, 0.08)
   );
 }

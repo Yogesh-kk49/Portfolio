@@ -142,7 +142,7 @@
   letter-spacing: -0.03em;
   line-height: 1;
   white-space: nowrap;
-  background: linear-gradient(135deg, #f1f5ff 0%, #22d3ee 60%, #c084fc 100%);
+  background: var(--hero-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -210,10 +210,10 @@
 .stackTag {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #22d3ee;
+  color: var(--cyan);
   padding: 5px 14px;
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: var(--cyan-dim);
+  border: 1px solid var(--cyan-mid);
   border-radius: var(--radius-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -222,9 +222,9 @@
 
 .stackTag:hover {
   color: #ffffff;
-  background: #22d3ee;
-  border-color: #22d3ee;
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-mid);
   transform: translateY(-2px);
 }
 

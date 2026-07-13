@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import styles from './Navbar.module.css';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -50,15 +51,19 @@ export default function Navbar() {
           </li>
         </ul>
 
-        <button
-          className={`${styles.hamburger} ${menuOpen ? styles.active : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className={styles.rightGroup}>
+          <ThemeToggle />
+
+          <button
+            className={`${styles.hamburger} ${menuOpen ? styles.active : ''}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </nav>
   );

@@ -34,6 +34,7 @@
   border: 1px solid var(--border-bright);
   border-radius: var(--radius-md);
   padding: 24px;
+  box-shadow: 0 1px 3px var(--shadow-color);
   transition: var(--transition);
   position: relative;
   overflow: hidden;
@@ -66,7 +67,7 @@
   background: var(--surface);
   transform: translateY(-4px);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.3),
+    0 16px 40px var(--shadow-color),
     0 0 0 1px rgba(0, 212, 255, 0.1);
 }
 
@@ -103,7 +104,7 @@
 .tag {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #d6eaff;
+  color: var(--text-2);
   padding: 4px 10px;
   background: rgba(0, 212, 255, 0.05); 
   border: 1px solid rgba(0, 212, 255, 0.25);
@@ -112,7 +113,7 @@
 }
 
 .card:hover .tag {
-  color: #ffffff;
+  color: var(--cyan);
   border-color: var(--cyan);
   background: rgba(0, 212, 255, 0.1);
 }

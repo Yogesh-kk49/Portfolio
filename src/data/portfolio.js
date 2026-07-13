@@ -2,7 +2,7 @@ export const personal = {
   name: "Yogesh K",
   role: "Full Stack Developer",
   tagline: "From concept to deployment.",
-  subTagline: "I build full-stack products that work end to end — pixel to API.",
+  subTagline: "I build full-stack products that work end to end - pixel to API.",
   email: "yogeshkumarkk49@gmail.com",
   phone: "9087703349",
   location: "Chennai, India",
@@ -42,6 +42,27 @@ export const skills = [
 export const projects = [
   {
     id: 1,
+    title: "AI Engineering Studio",
+    subtitle: "Full-Stack GitHub Repository Analyzer",
+    description:
+      "A full-stack platform that analyzes GitHub repositories end to end — architecture, code quality, security, dependencies, and health trends. Features a two-tier Basic/Deep Scan pipeline, async processing with Celery + Redis, and an AI chat assistant for querying the analyzed codebase.",
+    tags: ["AI/ML", "Full Stack", "Analysis Platform"],
+    tech: ["Django", "DRF", "React", "Celery", "Redis", "Docker", "Gemini AI"],
+    features: [
+      "Two-tier Basic (GitHub API) / Deep Scan (repo clone) analysis",
+      "Async analysis pipeline with Celery + Redis and live progress tracking",
+      "Architecture, quality, security & dependency scoring",
+      "AI chat assistant (GeminiAgent) for repo-aware Q&A",
+      "Dockerized with GitHub Actions CI",
+    ],
+    github: "https://github.com/Yogesh-kk49/AI-Engineering-Studio",
+    demo: null,
+    image: "public/Engineering studio.png",
+    accent: "#38bdf8",
+    featured: true,
+  },
+  {
+    id: 2,
     title: "AI Plagiarism Detector",
     subtitle: "ML-Powered Content Analysis",
     description:
@@ -62,7 +83,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 2,
+    id: 3,
     title: "Pipeline Builder",
     subtitle: "Visual Workflow Automation",
     description:
@@ -83,7 +104,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 3,
+    id: 4,
     title: "CRM System",
     subtitle: "Customer Relationship Management",
     description:
@@ -104,7 +125,7 @@ export const projects = [
     featured: false,
   },
   {
-    id: 4,
+    id: 5,
     title: "Mario Quiz Game",
     subtitle: "Browser-Based Interactive Quiz",
     description:

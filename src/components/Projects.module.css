@@ -16,9 +16,30 @@
   gap: 24px;
 }
 
+/* If the last card is the odd one out in a 2-col grid, let it span full width
+   instead of leaving an empty cell beside it */
+.grid > *:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.grid > *:last-child:nth-child(odd) .imgWrap {
+  height: 320px;
+}
+
+@media (min-width: 700px) {
+  .grid > *:last-child:nth-child(odd) {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .grid > *:last-child:nth-child(odd) .imgWrap {
+    height: 100%;
+    min-height: 320px;
+  }
+}
+
 /* ─── Card ─────────────────────────────────────────── */
 .card {
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), var(--surface));
+  background: var(--card-gradient);
   border: 1px solid var(--border-bright);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -41,7 +62,7 @@
 .card:hover {
   transform: translateY(-5px);
   border-color: var(--accent, var(--cyan));
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent, var(--cyan));
+  box-shadow: 0 16px 48px var(--shadow-color), 0 0 0 1px var(--accent, var(--cyan));
 }
 
 .card.featured {
@@ -103,14 +124,15 @@
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
-  color: #eaf6ff;
+  color: var(--text-1);
 }
 
-/* Fade image bottom edge into card body */
+/* Fade image bottom edge for tag/badge legibility — always dark, since it
+   sits over the image itself, not the page background */
 .imgOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 50%, #0f1729 100%);
+  background: linear-gradient(to bottom, transparent 45%, rgba(6, 10, 20, 0.85) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -130,9 +152,9 @@
   font-size: 10px;
   padding: 3px 10px;
   background: rgba(8, 12, 16, 0.82);
-  border: 1px solid var(--border-bright);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
-  color: var(--text-2);
+  color: #e6edf5;
   backdrop-filter: blur(8px);
 }
 
@@ -198,14 +220,14 @@
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 800;
-  color: #eaf6ff;
+  color: var(--text-1);
   margin-bottom: 3px;
 }
 
 .subtitle {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #7f9bb3;
+  color: var(--text-3);
   letter-spacing: 0.08em;
 }
 
@@ -222,7 +244,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9fb3c8;
+  color: var(--text-3);
   background: var(--bg-2);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -237,7 +259,7 @@
 
 .description {
   font-size: 14px;
-  color: #bcd3e6;
+  color: var(--text-2);
   line-height: 1.75;
 }
 
@@ -249,7 +271,7 @@
 }
 .feature {
   font-size: 13px;
-  color: #a8c1d6;
+  color: var(--text-2);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -269,7 +291,7 @@
 .tech {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #d6eaff;
+  color: var(--text-2);
   border: 1px solid rgba(34, 211, 238, 0.2);
   padding: 3px 10px;
   background: var(--bg-2);
@@ -353,4 +375,5 @@
 /* ─── Responsive ─────────────────────────────────── */
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
+  .grid > *:last-child:nth-child(odd) .imgWrap { height: 220px; }
 }
